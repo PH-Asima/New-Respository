@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta AI Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f0f2f5;
+      color: #111;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1c1e21;
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #61dafb;
+    }
+
+    .sidebar .chat-link {
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #333;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sidebar .chat-link:hover {
+      background: #444;
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .chat-header {
+      padding: 15px;
+      background: #1c1e21;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 70%;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      clear: both;
+      line-height: 1.4;
+    }
+
+    .user {
+      background: #0084ff;
+      color: #fff;
+      float: right;
+      border-bottom-right-radius: 2px;
+    }
+
+    .ai {
+      background: #e4e6eb;
+      float: left;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background: #5e6a7e;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 50%;
+      background: #0fd662;
+      color: #4c5ca3;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .chat-area {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Meta AI 🤖</h2>
+    <div class="chat-link">New Chat</div>
+    <div class="chat-link">Conversation 1</div>
+    <div class="chat-link">Conversation 2</div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-area">
+    <div class="chat-header">Meta AI</div>
+    <div class="messages" id="messages">
+      <div class="message ai">Hello 👋 I’m Meta AI. How can I help you today?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="msgInput" placeholder="Ask Meta AI...">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      let input = document.getElementById("msgInput");
+      let text = input.value.trim();
+      if (text !== "") {
+        // User message
+        let userMsg = document.createElement("div");
+        userMsg.classList.add("message", "user");
+        userMsg.textContent = text;
+        document.getElementById("messages").appendChild(userMsg);
+
+        // AI reply (dummy for now)
+        setTimeout(() => {
+          let aiMsg = document.createElement("div");
+          aiMsg.classList.add("message", "ai");
+          aiMsg.textContent = "🤖 (AI) You said: " + text;
+          document.getElementById("messages").appendChild(aiMsg);
+          scrollToBottom();
+        }, 800);
+
+        input.value = "";
+        input.focus();
+        scrollToBottom();
+      }
+    }
+
+    function scrollToBottom() {
+      let msgBox = document.getElementById("messages");
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
